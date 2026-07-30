@@ -12,6 +12,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { DialogService } from '../../core/services/dialog.service';
+import { Product } from '../../shared/models/product';
+import { Pagination } from '../../shared/models/pagination';
+import { ProductItemComponent } from "./product-item/product-item.component";
+import { ShopService } from '../../core/services/shop.service';
+import { ShopParams } from '../../shared/models/shopParams';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-admin',
@@ -26,12 +32,17 @@ import { DialogService } from '../../core/services/dialog.service';
     RouterLink,
     MatLabel,
     MatSelectModule,
-    CurrencyPipe
+    CurrencyPipe,
+    ProductItemComponent,
+    MatCardModule
+    // ShopService
   ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss'
 })
 export class AdminComponent implements OnInit {
+  private shopService = inject(ShopService);
+  shopParams = new ShopParams();
   private adminService = inject(AdminService);
   private dialogService = inject(DialogService);
   displayedColumns: string[] = ['id', 'buyerEmail', 'orderDate', 'total', 'status', 'action'];
@@ -40,8 +51,12 @@ export class AdminComponent implements OnInit {
   totalItems = 0;
   statusOptions = ['All', 'PaymentReceived', 'PaymentMismatch', 'Refunded', 'Pending']
 
+  products?: Pagination<Product>;
+  
+
   ngOnInit(): void {
     this.loadOrders();
+    this.getProducts();
   }
 
   loadOrders(): void {
@@ -87,6 +102,13 @@ export class AdminComponent implements OnInit {
       next: order => {
         this.dataSource.data = this.dataSource.data.map(o => o.id === id ? order : o)
       }
+    })
+  }
+
+    getProducts() {
+    this.shopService.getProducts(this.shopParams).subscribe({
+      next: response => this.products = response,
+      error: error => console.error(error)
     })
   }
 }

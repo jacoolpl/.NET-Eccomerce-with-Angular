@@ -79,7 +79,18 @@
     </mat-tab>
 
     <mat-tab label="Catalog">
-      <div class="p-4">Catalog content</div>
+      <div class="p-1">Catalog content
+        @if (products && products.count > 0) {
+          <div class="grid grid-cols-1 gap-4">
+            @for (product of products.data; track product.id) {
+              <app-product-item [product]="product"></app-product-item>
+            }
+          </div> 
+          <div class="grid grid-cols-3 gap-4"> </div> 
+            
+        }
+
+      </div>
     </mat-tab>
 
     <mat-tab label="Other">

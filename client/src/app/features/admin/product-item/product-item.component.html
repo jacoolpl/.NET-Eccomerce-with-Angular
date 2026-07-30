@@ -1,0 +1,23 @@
+@if (product) {
+
+
+ <mat-card appearance="raised" routerLink="/admin/products/{{product.id}}" class="product-card">
+   <mat-list-item>
+    <img style="max-width: 100px;" src="{{product.pictureUrl}}" class="rounded-t-sm" alt="image of {{product.name}}">
+    <mat-card-content class="mt-2">
+      <h2 class="text-sm font-semibold uppercase">{{product.name}}</h2>
+      <p class="font-light">{{product.price | currency}}</p>
+    </mat-card-content>
+    <mat-card-actions (click)="$event.stopPropagation()">
+      <button mat-stroked-button class="w-full" routerLink="/admin/products/{{product.id}}">
+        <mat-icon>edit</mat-icon>
+        Edit Product
+      </button>
+    </mat-card-actions>
+    </mat-list-item>
+</mat-card> 
+
+
+
+
+}
